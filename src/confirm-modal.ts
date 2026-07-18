@@ -14,20 +14,20 @@ export class ConfirmQuitModal extends Modal {
     // Cmd+Q here and swallow it (return false) so the user must click a button.
     this.scope.register(["Mod"], "q", () => false);
 
-    this.titleEl.setText("Sair do Obsidian?");
+    this.titleEl.setText("Quit Obsidian?");
     this.contentEl.createEl("p", {
-      text: "Podes ter uma sessão a decorrer. Queres mesmo sair?",
+      text: "You may have a session running. Are you sure you want to quit?",
     });
     new Setting(this.contentEl)
       .addButton((b) =>
         b
-          .setButtonText("Cancelar")
+          .setButtonText("Cancel")
           .setCta()
           .onClick(() => this.choose(false))
       )
       .addButton((b) =>
         b
-          .setButtonText("Sair")
+          .setButtonText("Quit")
           .setWarning()
           .onClick(() => this.choose(true))
       );
