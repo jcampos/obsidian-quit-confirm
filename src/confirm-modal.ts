@@ -8,6 +8,12 @@ export class ConfirmQuitModal extends Modal {
   }
 
   onOpen(): void {
+    // While the modal is open Obsidian uses the modal's keyboard scope, where
+    // our plugin command's Cmd+Q hotkey is inactive — so a second Cmd+Q would
+    // fall through to the native menu accelerator and quit immediately. Capture
+    // Cmd+Q here and swallow it (return false) so the user must click a button.
+    this.scope.register(["Mod"], "q", () => false);
+
     this.titleEl.setText("Sair do Obsidian?");
     this.contentEl.createEl("p", {
       text: "Podes ter uma sessão a decorrer. Queres mesmo sair?",
