@@ -33,7 +33,13 @@ export default class QuitConfirmPlugin extends Plugin {
     const bridge = this.bridge;
     new ConfirmQuitModal(this.app, (quit) => {
       this.modalOpen = false;
-      if (quit) bridge.getApp().quit();
+      if (quit) {
+        try {
+          bridge.getApp().quit();
+        } catch (e) {
+          console.error("[quit-confirm] app.quit() failed:", e);
+        }
+      }
     }).open();
   }
 }
