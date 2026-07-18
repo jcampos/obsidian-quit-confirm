@@ -1,28 +1,14 @@
-export interface PreventableEvent {
-  preventDefault(): void;
-}
-
 export interface ElectronApp {
-  on(event: "before-quit", listener: (e: PreventableEvent) => void): void;
-  removeListener(event: "before-quit", listener: (e: PreventableEvent) => void): void;
   quit(): void;
-}
-
-export interface ElectronWindow {
-  on(event: "close", listener: (e: PreventableEvent) => void): void;
-  removeListener(event: "close", listener: (e: PreventableEvent) => void): void;
-  close(): void;
 }
 
 export interface ElectronBridge {
   isAvailable(): boolean;
   getApp(): ElectronApp;
-  getCurrentWindow(): ElectronWindow;
 }
 
 interface RemoteModule {
   app: ElectronApp;
-  getCurrentWindow(): ElectronWindow;
 }
 
 export type RemoteResolver = () => RemoteModule | null;
@@ -48,7 +34,7 @@ const defaultResolvers: RemoteResolver[] = [
 ];
 
 function isValid(m: RemoteModule | null): m is RemoteModule {
-  return !!m && !!m.app && typeof m.getCurrentWindow === "function";
+  return !!m && !!m.app && typeof m.app.quit === "function";
 }
 
 export function createElectronBridge(
@@ -67,10 +53,6 @@ export function createElectronBridge(
     getApp: () => {
       if (!remote) throw new Error("Electron bridge unavailable");
       return remote.app;
-    },
-    getCurrentWindow: () => {
-      if (!remote) throw new Error("Electron bridge unavailable");
-      return remote.getCurrentWindow();
     },
   };
 }
