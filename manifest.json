@@ -1,0 +1,9 @@
+{
+  "id": "quit-confirm",
+  "name": "Quit Confirm",
+  "version": "0.1.0",
+  "minAppVersion": "1.4.0",
+  "description": "Ask for confirmation before quitting Obsidian (Cmd/Ctrl+Q) or closing the last window.",
+  "author": "José Campos",
+  "isDesktopOnly": true
+}
