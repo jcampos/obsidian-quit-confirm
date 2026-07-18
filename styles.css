@@ -1,0 +1,4 @@
+/* Quit Confirm — modal button cursor matches the popup close (X): pointer. */
+.quit-confirm-modal button {
+  cursor: pointer;
+}
